@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090c0c"><title>GILLA // BELOW ZERO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <div id="world"></div><div class="scanlines"></div><div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">G<span>•</span></div><div><b>GILLA</b><small>BELOW ZERO <i>®</i></small></div></div>
+    <div class="top-center"><span class="status-dot"></span><span id="headerStatus">FACILITY NETWORK: ONLINE</span><span class="sep">/</span><span id="regionLabel">NORTH SECTOR · 03</span></div>
+    <div class="top-right"><button class="icon-btn" id="soundBtn" title="Sound">♫</button><button class="profile"><span class="avatar">G</span><span><b>SUBJECT 0001</b><small>RECRUIT</small></span><span class="chev">⌄</span></button></div>
+  </header>
+  <div id="menuView" class="view active">
+    <section class="hero-copy"><div class="eyebrow"><span class="tiny-rule"></span> THE FACILITY IS STILL BREATHING</div><h1>DON'T<br><em>LOOK BACK.</em></h1><p class="hero-desc">Something escaped containment.<br>It knows you're here.</p><div class="hero-meta"><span>▣ &nbsp;SURVIVE THE DESCENT</span><span class="meta-line"></span><span>SECTOR 01 — 05</span></div></section>
+    <div class="menu-bottom">
+      <section class="play-panel glass"><div class="panel-kicker">01 / CHOOSE YOUR DEPLOYMENT</div><div class="selector-row"><button class="select-card selected" data-selector="single"><span class="sel-check">✓</span><span class="card-icon">◉</span><span class="card-text"><b>SINGLE-PLAYER</b><small>YOU + 6 AUTONOMOUS GILLAS</small></span><span class="card-arrow">↗</span></button><button class="select-card" data-selector="multi"><span class="sel-check">✓</span><span class="card-icon">◎</span><span class="card-text"><b>MULTIPLAYER</b><small>FIND A CREW · 1–8 PLAYERS</small></span><span class="card-arrow">↗</span></button></div><div class="mode-heading"><span>SELECT GAME MODE</span><span class="mode-note" id="modeNote">SOLO MATCH · AI CREW ENABLED</span></div><div class="mode-grid" id="modeGrid"></div><div class="launch-row"><button id="launchBtn" class="launch-btn"><span>ENTER THE FACILITY</span><b>↗</b></button><div class="launch-hint">PRESS <kbd>ENTER</kbd> TO DEPLOY<br><span>EST. RUN TIME 12–18 MIN</span></div></div></section>
+      <aside class="side-stack"><div class="sector-card glass"><div class="side-title"><span>LIVE FACILITY FEED</span><span class="live"><i></i> LIVE</span></div><div class="feed-frame"><div class="feed-scene"><div class="feed-beam"></div><div class="feed-monster"><i></i><i></i><b></b></div><div class="feed-grain"></div><div class="feed-label">CAM 01-C / CONTAINMENT</div></div><div class="feed-caption"><b>PERIMETER BREACH DETECTED</b><small>SECTOR 01 · 00:04:17 AGO</small></div></div><div class="feed-stats"><span><i class="pulse"></i> 6 SIGNALS ACTIVE</span><span>THREAT LEVEL <b>▰▰▰▱▱</b></span></div></div><button class="quick-card glass" data-open="daily"><span class="quick-icon gold">✳</span><span><b>DAILY PROTOCOL</b><small>STREAK BONUS AVAILABLE</small></span><span class="q-arrow">→</span></button><button class="quick-card glass" data-open="spin"><span class="quick-icon purple">◉</span><span><b>LUCKY DRAW</b><small>1 FREE SPIN READY</small></span><span class="q-arrow">→</span></button></aside>
+    </div>
+    <div class="ambient-note"><span>◈</span> AUDIO LOG 001 — “IT LEARNED TO OPEN THE DOORS.”</div>
+  </div>
+  <div id="gameView" class="view game-view">
+    <div class="game-hud"><div class="hud-left"><div class="hud-tag"><small>DEPLOYMENT</small><b id="hudMode">STANDARD SURVIVAL</b></div><div class="hud-tag"><small>LOCATION</small><b id="hudSector">SECTOR 01 <i>·</i> CONTAINMENT</b></div><div class="hud-tag"><small>OBJECTIVE</small><b id="objective">COLLECT 3 ARTIFACTS</b></div></div><div class="hud-right"><div class="coin-pill">◈ <b id="coinCount">0</b><small>COINS</small></div><div class="boost-pill" id="boostHud">✦ <span id="boostText">NO ACTIVE BOOST</span></div><button id="pauseBtn" class="hud-icon">Ⅱ</button></div></div>
+    <div class="crosshair"><i></i><b></b></div><div class="center-alert" id="centerAlert"></div><div class="game-bottom"><div class="status-box"><span class="heart">♥</span><div><small>VITALS</small><b id="healthNum">100</b></div><div class="health-track"><i id="healthFill"></i></div></div><div class="controls-help"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE <span>·</span><kbd>SPACE</kbd> JUMP <span>·</span><kbd>E</kbd> INTERACT</div><div class="tool-box"><span class="tool-flash">◉</span><div><small>HELD ITEM</small><b>FLASHLIGHT</b></div><span class="tool-charge">▮▮▮▮▮</span></div></div>
+    <div class="interact-prompt" id="interactPrompt"><kbd>E</kbd><span>INTERACT</span></div><div class="game-message" id="gameMessage">SECTOR 01: CONTAINMENT LAB</div>
+    <div class="game-menu" id="pauseMenu"><div class="pause-card glass"><span class="eyebrow">FACILITY PAUSED</span><h2>TAKE A<br><em>BREATHER.</em></h2><p>The facility doesn't pause with you.</p><button id="resumeBtn" class="launch-btn">RESUME RUN <b>↗</b></button><button id="exitBtn" class="text-btn">ABANDON RUN & RETURN</button></div></div>
+  </div>
+  <nav class="bottom-nav"><div class="nav-links"><button class="nav-item active" data-tab="play"><span>◈</span> PLAY</button><button class="nav-item" data-open="armory"><span>⚒</span> ARMORY <i class="nav-lock">0</i></button><button class="nav-item" data-open="jukebox"><span>♫</span> JUKEBOX</button><button class="nav-item" data-open="secret"><span>⌘</span> CLASSIFIED</button></div><div class="footer-right"><span>BUILD 0.9.4-β</span><span class="sep">/</span><button data-open="settings">SETTINGS ⚙</button></div></nav>
+  <div class="modal-backdrop" id="modalBackdrop"><section class="modal glass" id="modal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></section></div>
+  <div id="toasts"></div>
+</main>
+<script type="module" src="game.js"></script>
+</body></html>
